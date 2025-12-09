@@ -12,6 +12,7 @@ use Yii;
  * @property string|null $description
  * @property float|null $price
  * @property int $category_id
+ * @property string|null $image_url
  * @property string|null $created_at
  * @property string|null $updated_at
  *
@@ -19,8 +20,6 @@ use Yii;
  */
 class Course extends \yii\db\ActiveRecord
 {
-
-
     /**
      * {@inheritdoc}
      */
@@ -35,15 +34,18 @@ class Course extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['description'], 'default', 'value' => null],
-            [['price'], 'default', 'value' => 0.00],
             [['title', 'category_id'], 'required'],
             [['description'], 'string'],
             [['price'], 'number'],
             [['category_id'], 'integer'],
             [['created_at', 'updated_at'], 'safe'],
             [['title'], 'string', 'max' => 255],
-            [['category_id'], 'exist', 'skipOnError' => true, 'targetClass' => '\app\models\Category', 'targetAttribute' => ['category_id' => 'id']],
+            [['image_url'], 'string', 'max' => 500],
+            [['image_url'], 'url', 'defaultScheme' => 'https'],
+            [['category_id'], 'exist', 'skipOnError' => true, 
+                'targetClass' => '\app\models\Category', 
+                'targetAttribute' => ['category_id' => 'id']
+            ],
         ];
     }
 
@@ -54,12 +56,13 @@ class Course extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'title' => 'Title',
-            'description' => 'Description',
-            'price' => 'Price',
-            'category_id' => 'Category ID',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'title' => 'Название',
+            'description' => 'Описание',
+            'price' => 'Цена',
+            'image_url' => 'Ссылка на изображение',
+            'category_id' => 'Категория',
+            'created_at' => 'Дата создания',
+            'updated_at' => 'Дата обновления',
         ];
     }
 
@@ -72,5 +75,4 @@ class Course extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Category::class, ['id' => 'category_id']);
     }
-
 }

@@ -24,24 +24,38 @@ $this->params['breadcrumbs'][] = $this->title;
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
 
     <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'columns' => [
-            ['class' => 'yii\grid\SerialColumn'],
-
-            'id',
-            'title',
-            'description:ntext',
-            'price',
-            'category_id',
-            [
-                'class' => ActionColumn::className(),
-                'urlCreator' => function ($action, Course $model, $key, $index, $column) {
-                    return Url::toRoute([$action, 'id' => $model->id]);
-                 }
-            ],
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'columns' => [
+        ['class' => 'yii\grid\SerialColumn'],
+        'id',
+        'title',
+        'description:ntext',
+        [
+            'attribute' => 'image_url',
+            'format' => 'html',
+            'value' => function($model) {
+                if (!$model->image_url) {
+                    return 'Нет изображения';
+                }
+                return Html::img($model->image_url, [
+                    'width' => 50, 
+                    'height' => 50, 
+                    'style' => 'object-fit: cover; border-radius: 4px;',
+                    'onerror' => "this.style.display='none'; this.parentNode.innerHTML='<span class=\"text-danger\">Ошибка</span>';"
+                ]);
+            }
         ],
-    ]); ?>
-
+        'price',
+        [
+            'attribute' => 'category_id',
+            'value' => function($model) {
+                return $model->category ? $model->category->name : 'Без категории';
+            },
+            'label' => 'Категория',
+        ],
+        ['class' => 'yii\grid\ActionColumn'],
+    ],
+]); ?>
 
 </div>

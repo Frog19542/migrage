@@ -26,14 +26,31 @@ $this->params['breadcrumbs'][] = $this->title;
         ]) ?>
     </p>
 
+    <?php if ($model->image): ?>
+        <div class="course-image">
+            <?= Html::img('/' . $model->image, ['width' => 300, 'class' => 'img-thumbnail']) ?>
+        </div>
+        <br>
+    <?php endif; ?>
+
     <?= DetailView::widget([
         'model' => $model,
         'attributes' => [
             'id',
             'title',
             'description:ntext',
-            'price',
-            'category_id',
+            [
+                'attribute' => 'price',
+                'value' => function($model) {
+                    return number_format($model->price, 2) . ' ₽';
+                }
+            ],
+            [
+                'attribute' => 'category_id',
+                'value' => function($model) {
+                    return $model->category ? $model->category->name : 'Не указана';
+                }
+            ],
         ],
     ]) ?>
 

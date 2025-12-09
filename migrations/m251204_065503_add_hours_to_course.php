@@ -9,7 +9,7 @@ class m251204_065503_add_hours_to_course extends Migration
      */
     public function safeUp()
     {
-            $this->addColumn('{{%course}}', 'hourse', $this->string()->notNull());
+            $this->addColumn('{{%courses}}', 'hourse', $this->string()->notNull());
     }
 
     /**
@@ -17,7 +17,7 @@ class m251204_065503_add_hours_to_course extends Migration
      */
     public function safeDown()
     {
-        $this->dropColumn('{{%course}}', 'hourse');
+        $this->dropColumn('{{%courses}}', 'hourse');
     }
 
 }
